@@ -96,6 +96,18 @@ vault/
 
 Compatible with Obsidian — open `vault/` as a vault to get wikilinks and graph view.
 
+## Deployment
+
+This repo runs locally (Mac, Docker). A second instance of the same agent runs 24/7 on a VPS (Hostinger KVM2, Ubuntu 24.04) using Claude Sonnet as the primary model instead of Grok — always-on, accessible from anywhere via Telegram. Same Hermes framework, different model routing.
+
+```
+Local (this repo)           VPS (always-on)
+─────────────────           ───────────────
+primary: Grok 4             primary: Claude Sonnet 4.6
+use: deep X research        use: daily briefs, quick queries, outreach
+runs: on demand             runs: 24/7 gateway mode
+```
+
 ## Built on
 
 [Hermes](https://hermes-agent.nousresearch.com/) by Nous Research / Nate Herk — LLM agent framework with skills, memory, crons, and multi-platform gateway (Telegram, Discord, Slack).
