@@ -1,0 +1,38 @@
+model:
+  default: grok-4.3          # Grok as primary — native X/Twitter access
+  provider: xai-oauth
+
+# Fallback to Claude when Grok is unavailable or for delegation tasks
+fallback_model:
+  provider: anthropic
+  model: claude-sonnet-4-6
+
+# Claude Sonnet handles all delegation tasks (report writing, synthesis)
+delegation:
+  model: claude-sonnet-4-6
+  provider: anthropic
+  max_iterations: 50
+  child_timeout_seconds: 900
+  max_concurrent_children: 2
+  subagent_auto_approve: true
+
+# X search uses Grok's native reasoning model
+x_search:
+  model: grok-4.20-reasoning
+  timeout_seconds: 180
+  retries: 2
+
+# Web backends
+web:
+  backend: tavily
+  extract_backend: firecrawl
+
+agent:
+  max_turns: 30
+  gateway_timeout: 1800
+
+# Prompt caching (5 min TTL — keeps system prompt cached)
+prompt_caching:
+  cache_ttl: 5m
+
+timezone: Europe/Warsaw

@@ -1,0 +1,30 @@
+services:
+  jarvis:
+    image: hermes-agent:local
+    container_name: jarvis
+    env_file:
+      - ./data/.env
+    volumes:
+      - ./data:/opt/data       # config, skills, memory
+      - ./vault:/opt/vault     # Obsidian-compatible knowledge base
+    command: chat
+    stdin_open: true
+    tty: true
+    deploy:
+      resources:
+        limits:
+          memory: 2G
+
+  # Gateway mode — runs as background service, receives messages via Telegram/Discord
+  jarvis-gateway:
+    image: hermes-agent:local
+    container_name: jarvis-gateway
+    restart: unless-stopped
+    command: gateway run
+    ports:
+      - "8642:8642"
+    env_file:
+      - ./data/.env
+    volumes:
+      - ./data:/opt/data
+      - ./vault:/opt/vault

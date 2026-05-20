@@ -1,0 +1,22 @@
+# API keys and secrets
+data/.env
+*.env
+
+# Personal config (copy from examples)
+data/soul.md
+data/user.md
+data/memory.md
+data/system_prompt.md
+
+# Personal vault (your notes)
+vault/
+!vault-template/
+
+# Hermes runtime data
+data/.cache/
+data/sessions/
+data/logs/
+data/kanban.md
+
+# macOS
+.DS_Store
