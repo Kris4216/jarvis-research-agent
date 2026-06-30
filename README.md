@@ -32,6 +32,22 @@ The `skills/x-research-report/SKILL.md` defines the full multi-model research wo
 
 Result: two files per research run — raw signal + synthesized report.
 
+## Optional Hermes Tweet companion
+
+This repo also includes `skills/hermes-tweet/SKILL.md` for Hermes sessions that
+need the native Hermes Tweet plugin route for X/Twitter search, tweet details,
+replies, user lookup, monitors, or approved follow-up actions.
+
+```bash
+hermes plugins install Xquik-dev/hermes-tweet --enable
+cp -r skills/hermes-tweet data/skills/
+hermes tools list
+```
+
+Keep `XQUIK_API_KEY` in the Hermes runtime environment. Keep write actions
+disabled unless the session explicitly enables
+`HERMES_TWEET_ENABLE_ACTIONS=true`.
+
 ## Setup
 
 ### 1. Install Hermes
